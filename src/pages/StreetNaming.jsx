@@ -5,7 +5,7 @@ import CityMap from '../components/CityMap.jsx'
 import { PageHero, StatusBadge, Callout, faNum } from '../components/ui.jsx'
 import { streets, streetMapStreets } from '../data/demoData.js'
 
-export default function StreetNaming() {
+export default function StreetNaming({ embedded = false } = {}) {
   const [selected, setSelected] = useState('خیابان امام خمینی')
   const [query, setQuery] = useState('')
   const [submitted, setSubmitted] = useState(false)
@@ -22,11 +22,13 @@ export default function StreetNaming() {
 
   return (
     <>
-      <PageHero
-        title="نام‌گذاری معابر شهر"
-        text="نقشه معابر مهریز را ببینید، نام معابر را جست‌وجو کنید و برای نام‌گذاری معابر جدید پیشنهاد ثبت نمایید."
-        crumb={[{ label: 'خانه', to: '/' }, { label: 'نام‌گذاری معابر' }]}
-      />
+      {!embedded && (
+        <PageHero
+          title="نام‌گذاری معابر شهر"
+          text="نقشه معابر مهریز را ببینید، نام معابر را جست‌وجو کنید و برای نام‌گذاری معابر جدید پیشنهاد ثبت نمایید."
+          crumb={[{ label: 'خانه', to: '/' }, { label: 'نام‌گذاری معابر' }]}
+        />
+      )}
 
       {/* آمار */}
       <section className="section" style={{ paddingBottom: 0 }}>

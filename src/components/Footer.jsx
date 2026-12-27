@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Icon from './Icons.jsx'
 import { site } from '../data/demoData.js'
 import { faNum } from './ui.jsx'
+import { citizenLoginUrl } from '../pages/citizen/citizenSession.js'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -39,16 +40,16 @@ export default function Footer() {
             </div>
 
             <div>
-              <h4>خدمات</h4>
+              <h4>خدمات شهروندی</h4>
               <div className="footer-links">
-                <Link to="/citizen137"><Icon name="arrowLeft" size={16} /> سامانه ۱۳۷</Link>
+                <Link to={citizenLoginUrl('/citizen/requests/new')}><Icon name="arrowLeft" size={16} /> سامانه ۱۳۷</Link>
                 <Link to="/street-naming"><Icon name="arrowLeft" size={16} /> نام‌گذاری معابر</Link>
-                <Link to="/banners"><Icon name="arrowLeft" size={16} /> بنر و تبلیغات محیطی</Link>
+                <Link to={citizenLoginUrl('/citizen/banners')}><Icon name="arrowLeft" size={16} /> بنر و تبلیغات محیطی</Link>
                 <Link to="/city-map"><Icon name="arrowLeft" size={16} /> نقشه جامع شهر</Link>
-                <Link to="/citizen-portal"><Icon name="arrowLeft" size={16} /> درگاه شهروندی</Link>
-                <Link to="/car-tax"><Icon name="arrowLeft" size={16} /> عوارض خودرو</Link>
-                <Link to="/property-tax"><Icon name="arrowLeft" size={16} /> عوارض ملک</Link>
-                <Link to="/urban-permits"><Icon name="arrowLeft" size={16} /> شهرسازی و پروانه</Link>
+                <Link to={citizenLoginUrl('/citizen')}><Icon name="arrowLeft" size={16} /> پنل شهروندان</Link>
+                <Link to={citizenLoginUrl('/citizen/bills/car')}><Icon name="arrowLeft" size={16} /> عوارض خودرو</Link>
+                <Link to={citizenLoginUrl('/citizen/bills/property')}><Icon name="arrowLeft" size={16} /> عوارض ملک</Link>
+                <Link to={citizenLoginUrl('/citizen/permits')}><Icon name="arrowLeft" size={16} /> شهرسازی و پروانه</Link>
                 <Link to="/day-night-market"><Icon name="arrowLeft" size={16} /> روز و شب بازار</Link>
                 <Link to="/announcements"><Icon name="arrowLeft" size={16} /> مناقصه و مزایده</Link>
                 <Link to="/council"><Icon name="arrowLeft" size={16} /> مصوبات شورا</Link>

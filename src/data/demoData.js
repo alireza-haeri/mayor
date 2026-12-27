@@ -26,7 +26,7 @@ export const heroSlides = [
     title: 'شهرداری مهریز؛ همراه شما در هر گام شهروندی',
     text: 'دروازه‌ای به میراث، طبیعت و آینده‌ای روشن. خدمات شهری، شفافیت و اطلاع‌رسانی در یک پورتال واحد.',
     cta: [
-      { label: 'ورود به سامانه ۱۳۷', to: '/citizen137', type: 'light' },
+      { label: 'ورود به پنل شهروندان', to: '/citizen-login?next=%2Fcitizen%2Frequests%2Fnew', type: 'light' },
       { label: 'آشنایی با شهرداری', to: '/about', type: 'accent' },
     ],
   },
@@ -54,11 +54,11 @@ export const heroSlides = [
 
 // ---------- خدمات شهرداری (آیکون‌های دایره‌ای) ----------
 export const services = [
-  { icon: 'building', label: 'شهرسازی و معماری', to: '/urban-permits' },
+  { icon: 'building', label: 'شهرسازی و معماری', to: '/citizen-login?next=%2Fcitizen%2Fpermits' },
   { icon: 'clipboard', label: 'برنامه‌ریزی و پژوهش', to: '/about' },
   { icon: 'leaf', label: 'خدمات شهری و محیط زیست', to: '/about' },
   { icon: 'book', label: 'آموزش شهروندی', to: '/news' },
-  { icon: 'receipt', label: 'تعرفه عوارض', to: '/property-tax' },
+  { icon: 'receipt', label: 'تعرفه عوارض', to: '/citizen-login?next=%2Fcitizen%2Fbills%2Fproperty' },
   { icon: 'bus', label: 'زیربنایی و حمل و نقل', to: '/about' },
   { icon: 'coins', label: 'مالی و اقتصادی', to: '/transparency' },
   { icon: 'hammer', label: 'سیاست‌های تشویقی نوسازی بافت فرسوده', to: '/about' },
@@ -66,14 +66,14 @@ export const services = [
 
 // ---------- خدمات الکترونیک ----------
 export const eServices = [
-  { icon: 'car', label: 'سامانه پرداخت عوارض خودرو', to: '/car-tax' },
-  { icon: 'bell', label: 'سامانه پاسخگویی به درخواست شهروندی (۱۳۷)', to: '/citizen137' },
-  { icon: 'pin', label: 'سامانه مدیریت نامگذاری معابر', to: '/street-naming' },
-  { icon: 'layers', label: 'منظومه خدمات یکپارچه', to: '/citizen-portal' },
+  { icon: 'car', label: 'سامانه پرداخت عوارض خودرو', to: '/citizen-login?next=%2Fcitizen%2Fbills%2Fcar' },
+  { icon: 'bell', label: 'سامانه پاسخگویی به درخواست شهروندی (۱۳۷)', to: '/citizen-login?next=%2Fcitizen%2Frequests%2Fnew' },
+  { icon: 'pin', label: 'سامانه مدیریت نامگذاری معابر', to: '/citizen-login?next=%2Fcitizen%2Fstreet-naming' },
+  { icon: 'layers', label: 'منظومه خدمات یکپارچه', to: '/citizen-login?next=%2Fcitizen' },
   { icon: 'map', label: 'سامانه نقشه جامع شهر', to: '/city-map' },
-  { icon: 'building', label: 'سامانه شهرداری', to: '/citizen-portal' },
+  { icon: 'building', label: 'سامانه شهرداری', to: '/citizen-login?next=%2Fcitizen' },
   { icon: 'store', label: 'سامانه روز شب بازار', to: '/day-night-market' },
-  { icon: 'image', label: 'سامانه رزرو تابلوهای تبلیغاتی', to: '/banners' },
+  { icon: 'image', label: 'سامانه رزرو تابلوهای تبلیغاتی', to: '/citizen-login?next=%2Fcitizen%2Fbanners' },
   { icon: 'search', label: 'سامانه جستجوی متوفیات', to: '/about' },
 ]
 

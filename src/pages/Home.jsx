@@ -88,7 +88,7 @@ export default function Home() {
             <Callout icon="megaphone" title="سامانه ۱۳۷ — صدای شما در شهرداری">
               مشکلات محیط شهری، پیشنهادها و انتقادهای خود را در کمتر از یک دقیقه ثبت کنید و از طریق کد رهگیری پیگیری نمایید.
               <div className="mt-2">
-                <Link to="/citizen137" className="btn btn-accent btn-sm">ثبت درخواست <Icon name="arrowLeft" /></Link>
+                <Link to="/citizen-login?next=%2Fcitizen%2Frequests%2Fnew" className="btn btn-accent btn-sm">ثبت درخواست <Icon name="arrowLeft" /></Link>
               </div>
             </Callout>
           </div>
@@ -199,7 +199,7 @@ export default function Home() {
               <p style={{ color: '#d6f3ee', marginTop: 4, fontWeight: 600 }}>با سامانه ۱۳۷ شهرداری مهریز در ارتباط باشید؛ پاسخ‌گویی شبانه‌روزی.</p>
             </div>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <Link to="/citizen137" className="btn btn-accent">ثبت درخواست <Icon name="arrowLeft" /></Link>
+              <Link to="/citizen-login?next=%2Fcitizen%2Frequests%2Fnew" className="btn btn-accent">ثبت درخواست <Icon name="arrowLeft" /></Link>
               <Link to="/about" className="btn btn-light">تماس با ما <Icon name="phone" /></Link>
             </div>
           </div>

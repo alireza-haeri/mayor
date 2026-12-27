@@ -92,7 +92,7 @@ export default function AnnouncementDetail() {
                   <Link to="/announcements" className="btn btn-ghost btn-sm">
                     <Icon name="arrowRight" /> بازگشت به آگهی‌ها
                   </Link>
-                  <Link to="/citizen137" className="btn btn-primary btn-sm">
+                  <Link to="/citizen-login?next=%2Fcitizen%2Frequests%2Fnew" className="btn btn-primary btn-sm">
                     ثبت پرسش در سامانه ۱۳۷ <Icon name="arrowLeft" />
                   </Link>
                 </div>

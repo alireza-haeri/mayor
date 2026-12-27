@@ -79,7 +79,7 @@ export default function Announcements() {
           <Callout icon="megaphone" title="سامانه ۱۳۷ — دریچه‌ای به شهرداری">
             ثبت درخواست‌های عمومی، پیشنهادها و انتقادها در کمتر از یک دقیقه. درخواست خود را ثبت کنید و با کد رهگیری از وضعیت آن باخبر شوید.
             <div className="mt-2">
-              <Link to="/citizen137" className="btn btn-primary btn-sm">ثبت درخواست در ۱۳۷ <Icon name="arrowLeft" /></Link>
+              <Link to="/citizen-login?next=%2Fcitizen%2Frequests%2Fnew" className="btn btn-primary btn-sm">ثبت درخواست در ۱۳۷ <Icon name="arrowLeft" /></Link>
             </div>
           </Callout>
         </div>

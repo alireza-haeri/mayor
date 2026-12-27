@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Icon from '../components/Icons.jsx'
 import { PageHero, Tabs, StatusBadge, Callout, faNum } from '../components/ui.jsx'
 import { requests137, request137Stats } from '../data/demoData.js'
+import { getLocalCitizenRequests, saveLocalCitizenRequest } from './citizen/citizenSession.js'
 
 const tabs = [
   { key: 'register', label: 'ثبت درخواست' },
@@ -21,22 +22,33 @@ function stepIndex(status) {
   return 2
 }
 
-export default function Citizen137() {
+export default function Citizen137({ embedded = false } = {}) {
   const [tab, setTab] = useState('register')
   const [submitted, setSubmitted] = useState(null)
   const [trackCode, setTrackCode] = useState('')
   const [tracked, setTracked] = useState(null)
   const [trackError, setTrackError] = useState(false)
 
+  const detailBase = embedded ? '/citizen/requests' : '/citizen137'
+
   const handleRegister = (e) => {
     e.preventDefault()
+    const form = new FormData(e.currentTarget)
     const code = '۱۳۷-۱۴۰۳-' + faNum(2800 + Math.floor(Math.random() * 199))
+    saveLocalCitizenRequest({
+      code,
+      type: form.get('type') || 'درخواست عمومی',
+      subject: form.get('subject') || 'درخواست شهروندی',
+      address: form.get('address') || 'بدون نشانی ثبت‌شده',
+      date: '۱۴۰۳/۰۹/۲۷',
+      status: 'در حال بررسی',
+    })
     setSubmitted(code)
   }
 
   const handleTrack = (e) => {
     e.preventDefault()
-    const found = requests137.find((r) => r.code === trackCode.trim())
+    const found = [...getLocalCitizenRequests(), ...requests137].find((r) => r.code === trackCode.trim())
     if (found) {
       setTracked(found)
       setTrackError(false)
@@ -48,11 +60,13 @@ export default function Citizen137() {
 
   return (
     <>
-      <PageHero
-        title="سامانه ۱۳۷ — پاسخگویی به درخواست‌های شهروندی"
-        text="درخواست‌های عمومی، گزارش مشکلات شهری، پیشنهادها و انتقادهای خود را ثبت کنید و وضعیت آن را پیگیری نمایید."
-        crumb={[{ label: 'خانه', to: '/' }, { label: 'سامانه ۱۳۷' }]}
-      />
+      {!embedded && (
+        <PageHero
+          title="سامانه ۱۳۷ — پاسخگویی به درخواست‌های شهروندی"
+          text="درخواست‌های عمومی، گزارش مشکلات شهری، پیشنهادها و انتقادهای خود را ثبت کنید و وضعیت آن را پیگیری نمایید."
+          crumb={[{ label: 'خانه', to: '/' }, { label: 'سامانه ۱۳۷' }]}
+        />
+      )}
 
       {/* آمار */}
       <section className="section" style={{ paddingBottom: 0 }}>
@@ -68,7 +82,7 @@ export default function Citizen137() {
         </div>
       </section>
 
-      <section className="section">
+      <section className={"section" + (embedded ? " citizen-embedded-section" : "")}>
         <div className="container">
           <Tabs tabs={tabs} active={tab} onChange={setTab} />
 
@@ -81,9 +95,16 @@ export default function Citizen137() {
                   <div>
                     <strong>درخواست شما با موفقیت ثبت شد</strong>
                     <p>کد رهگیری درخواست شما: <strong style={{ color: 'var(--primary-700)' }}>{submitted}</strong> — با این کد می‌توانید از بخش «پیگیری درخواست» وضعیت آن را دنبال کنید.</p>
-                    <button className="btn btn-ghost btn-sm mt-2" onClick={() => setSubmitted(null)}>
-                      <Icon name="plus" /> ثبت درخواست جدید
-                    </button>
+                    <div className="mt-2" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                      {embedded && (
+                        <Link to="/citizen/requests" className="btn btn-primary btn-sm">
+                          مشاهده در درخواست‌های من <Icon name="arrowLeft" />
+                        </Link>
+                      )}
+                      <button className="btn btn-ghost btn-sm" onClick={() => setSubmitted(null)}>
+                        <Icon name="plus" /> ثبت درخواست جدید
+                      </button>
+                    </div>
                   </div>
                 </div>
               ) : (
@@ -94,27 +115,27 @@ export default function Citizen137() {
                   <div className="form-grid">
                     <div className="field">
                       <label htmlFor="rtype">نوع درخواست</label>
-                      <select id="rtype" defaultValue="گزارش مشکل">
+                      <select id="rtype" name="type" defaultValue="گزارش مشکل">
                         {requestTypes.map((t) => <option key={t}>{t}</option>)}
                       </select>
                     </div>
                     <div className="field">
                       <label htmlFor="rsubject">موضوع</label>
-                      <select id="rsubject" defaultValue="معابر و آسفالت">
+                      <select id="rsubject" name="subject" defaultValue="معابر و آسفالت">
                         {subjects.map((s) => <option key={s}>{s}</option>)}
                       </select>
                     </div>
                     <div className="field">
                       <label htmlFor="raddress">آدرس یا موقعیت</label>
-                      <input id="raddress" type="text" placeholder="مثال: خیابان امام خمینی، کوچه ۱۲" />
+                      <input id="raddress" name="address" type="text" placeholder="مثال: خیابان امام خمینی، کوچه ۱۲" />
                     </div>
                     <div className="field">
                       <label htmlFor="rphone">شماره تماس</label>
-                      <input id="rphone" type="tel" placeholder="۰۹۱۲xxx" />
+                      <input id="rphone" name="phone" type="tel" placeholder="۰۹۱۲xxx" />
                     </div>
                     <div className="field" style={{ gridColumn: '1 / -1' }}>
                       <label htmlFor="rdesc">شرح درخواست</label>
-                      <textarea id="rdesc" rows="4" placeholder="توضیح کوتاه درباره درخواست یا مشکل..."></textarea>
+                      <textarea id="rdesc" name="description" rows="4" placeholder="توضیح کوتاه درباره درخواست یا مشکل..."></textarea>
                     </div>
                   </div>
                   <button type="submit" className="btn btn-primary">
@@ -196,11 +217,11 @@ export default function Citizen137() {
                   {requests137.map((r) => (
                     <tr key={r.code}>
                       <td>
-                        <Link to={`/citizen137/${encodeURIComponent(r.code)}`} className="ann-title">{r.code}</Link>
+                        <Link to={`${detailBase}/${encodeURIComponent(r.code)}`} className="ann-title">{r.code}</Link>
                       </td>
                       <td>{r.type}</td>
                       <td>
-                        <Link to={`/citizen137/${encodeURIComponent(r.code)}`}>{r.subject}</Link>
+                        <Link to={`${detailBase}/${encodeURIComponent(r.code)}`}>{r.subject}</Link>
                       </td>
                       <td className="muted">{r.date}</td>
                       <td><StatusBadge status={r.status} /></td>

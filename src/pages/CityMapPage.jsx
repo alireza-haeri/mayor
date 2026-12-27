@@ -113,7 +113,7 @@ export default function CityMapPage() {
                   )}
                   {selectedPoint.detail && <p className="mt-1">{selectedPoint.detail}</p>}
                   {selectedPoint.category === 'تابلوهای تبلیغاتی' ? (
-                    <Link to="/banners" className="btn btn-primary btn-sm mt-2">
+                    <Link to="/citizen-login?next=%2Fcitizen%2Fbanners" className="btn btn-primary btn-sm mt-2">
                       مشاهده و رزرو تابلو <Icon name="arrowLeft" />
                     </Link>
                   ) : (
@@ -153,7 +153,7 @@ export default function CityMapPage() {
                     <td className="muted">{point.address || point.detail}</td>
                     <td>
                       {point.category === 'تابلوهای تبلیغاتی' ? (
-                        <Link to="/banners" className="dl-link" onClick={(e) => e.stopPropagation()}>
+                        <Link to="/citizen-login?next=%2Fcitizen%2Fbanners" className="dl-link" onClick={(e) => e.stopPropagation()}>
                           رزرو تابلو <Icon name="arrowLeft" size={15} />
                         </Link>
                       ) : (

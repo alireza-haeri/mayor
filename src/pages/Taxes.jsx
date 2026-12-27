@@ -115,7 +115,7 @@ function useBillPayment(bills) {
   return { selectedIds, paidIds, receipt, selectUnpaid, toggle, pay, setReceipt }
 }
 
-export function CarTaxPage() {
+export function CarTaxPage({ embedded = false } = {}) {
   const [tab, setTab] = useState('inquiry')
   const [plate, setPlate] = useState('')
   const [nationalCode, setNationalCode] = useState('')
@@ -145,13 +145,15 @@ export function CarTaxPage() {
 
   return (
     <>
-      <PageHero
-        title="سامانه پرداخت عوارض خودرو"
-        text="با وارد کردن شماره پلاک، قبض‌های عوارض خودرو را مشاهده، مبلغ نهایی را بررسی و پرداخت نمایشی را در قالب تجربه کنید."
-        crumb={[{ label: 'خانه', to: '/' }, { label: 'خدمات الکترونیک', to: '/citizen-portal' }, { label: 'عوارض خودرو' }]}
-      />
+      {!embedded && (
+        <PageHero
+          title="سامانه پرداخت عوارض خودرو"
+          text="با وارد کردن شماره پلاک، قبض‌های عوارض خودرو را مشاهده، مبلغ نهایی را بررسی و پرداخت نمایشی را در قالب تجربه کنید."
+          crumb={[{ label: 'خانه', to: '/' }, { label: 'خدمات الکترونیک', to: '/citizen-login' }, { label: 'عوارض خودرو' }]}
+        />
+      )}
 
-      <section className="section">
+      <section className={"section" + (embedded ? " citizen-embedded-section" : "")}>
         <div className="container">
           <Stepper steps={[
             { title: 'استعلام پلاک', text: 'مشاهده خودرو و قبض‌ها' },
@@ -286,7 +288,7 @@ export function CarTaxPage() {
   )
 }
 
-export function PropertyTaxPage() {
+export function PropertyTaxPage({ embedded = false } = {}) {
   const [tab, setTab] = useState('inquiry')
   const [renewalCode, setRenewalCode] = useState('')
   const [result, setResult] = useState(null)
@@ -315,13 +317,15 @@ export function PropertyTaxPage() {
 
   return (
     <>
-      <PageHero
-        title="عوارض ملک و نوسازی"
-        text="قبض‌های نوسازی، پسماند و خدمات شهری ملک را با کد نوسازی استعلام و مبلغ نهایی را قبل از پرداخت بررسی کنید."
-        crumb={[{ label: 'خانه', to: '/' }, { label: 'خدمات الکترونیک', to: '/citizen-portal' }, { label: 'عوارض ملک' }]}
-      />
+      {!embedded && (
+        <PageHero
+          title="عوارض ملک و نوسازی"
+          text="قبض‌های نوسازی، پسماند و خدمات شهری ملک را با کد نوسازی استعلام و مبلغ نهایی را قبل از پرداخت بررسی کنید."
+          crumb={[{ label: 'خانه', to: '/' }, { label: 'خدمات الکترونیک', to: '/citizen-login' }, { label: 'عوارض ملک' }]}
+        />
+      )}
 
-      <section className="section">
+      <section className={"section" + (embedded ? " citizen-embedded-section" : "")}>
         <div className="container">
           <Stepper steps={[
             { title: 'استعلام ملک', text: 'با کد نوسازی' },
@@ -400,9 +404,9 @@ export function PropertyTaxPage() {
                 <div className="detail-panel">
                   <h2>خدمات مرتبط</h2>
                   <div className="related-text-list">
-                    <Link to="/car-tax" className="related-text-item"><strong>عوارض خودرو</strong><span>استعلام و پرداخت قبض خودرو</span></Link>
-                    <Link to="/urban-permits" className="related-text-item"><strong>شهرسازی و پروانه</strong><span>استعلام ملک و پیگیری درخواست</span></Link>
-                    <Link to="/citizen-portal" className="related-text-item"><strong>درگاه شهروندی</strong><span>مشاهده همه قبض‌ها و درخواست‌ها</span></Link>
+                    <Link to="/citizen/bills/car" className="related-text-item"><strong>عوارض خودرو</strong><span>استعلام و پرداخت قبض خودرو</span></Link>
+                    <Link to="/citizen/permits" className="related-text-item"><strong>شهرسازی و پروانه</strong><span>استعلام ملک و پیگیری درخواست</span></Link>
+                    <Link to="/citizen" className="related-text-item"><strong>درگاه شهروندی</strong><span>مشاهده همه قبض‌ها و درخواست‌ها</span></Link>
                   </div>
                 </div>
               </aside>

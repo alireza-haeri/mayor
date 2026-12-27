@@ -74,7 +74,7 @@ export default function PersonDetail() {
                   <Link to={sourceTo} className="btn btn-ghost btn-sm">
                     <Icon name="arrowRight" /> بازگشت به {sourceLabel}
                   </Link>
-                  <Link to="/citizen137" className="btn btn-primary btn-sm">
+                  <Link to="/citizen-login?next=%2Fcitizen%2Frequests%2Fnew" className="btn btn-primary btn-sm">
                     ثبت درخواست در ۱۳۷ <Icon name="arrowLeft" />
                   </Link>
                 </div>

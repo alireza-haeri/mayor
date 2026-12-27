@@ -28,8 +28,8 @@ const bannerPoints = bannerLocations.map((l) => ({
   detail: `${l.type} · ${l.size}`,
 }))
 
-export default function Banners() {
-  const [tab, setTab] = useState('new')
+export default function Banners({ embedded = false } = {}) {
+  const [tab, setTab] = useState(() => (typeof window !== 'undefined' && window.location.hash === '#my-reservations' ? 'mine' : 'new'))
   const [locationId, setLocationId] = useState(bannerLocations[0].id)
   const [days, setDays] = useState(7)
   const [submitted, setSubmitted] = useState(null)
@@ -47,13 +47,15 @@ export default function Banners() {
 
   return (
     <>
-      <PageHero
-        title="رزرو بنر و تبلیغات محیطی"
-        text="تابلوها و بیلبوردهای شهری شهرداری مهریز را آنلاین رزرو کنید؛ از تأیید ارشاد تا نصب."
-        crumb={[{ label: 'خانه', to: '/' }, { label: 'بنر و تبلیغات محیطی' }]}
-      />
+      {!embedded && (
+        <PageHero
+          title="رزرو بنر و تبلیغات محیطی"
+          text="تابلوها و بیلبوردهای شهری شهرداری مهریز را آنلاین رزرو کنید؛ از تأیید ارشاد تا نصب."
+          crumb={[{ label: 'خانه', to: '/' }, { label: 'بنر و تبلیغات محیطی' }]}
+        />
+      )}
 
-      <section className="section">
+      <section className={"section" + (embedded ? " citizen-embedded-section" : "")}>
         <div className="container">
           <Stepper steps={processSteps} />
           <Tabs tabs={tabs} active={tab} onChange={setTab} />
@@ -161,7 +163,7 @@ export default function Banners() {
 
           {/* رزروهای من */}
           {tab === 'mine' && (
-            <div className="table-wrap fade-up">
+            <div className="table-wrap fade-up" id="my-reservations">
               <table className="data">
                 <thead>
                   <tr><th>کد رزرو</th><th>نوع تابلو</th><th>موقعیت</th><th>بازه زمانی</th><th>مبلغ</th><th>وضعیت</th></tr>

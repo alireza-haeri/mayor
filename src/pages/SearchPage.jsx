@@ -19,6 +19,7 @@ import {
   zoningParcels,
   marketStalls,
 } from '../data/demoData.js'
+import { citizenLoginUrl } from './citizen/citizenSession.js'
 
 function normalize(value = '') {
   return String(value)
@@ -47,12 +48,12 @@ const index = [
   ...council.decisions.map((d) => ({ type: 'مصوبه شورا', title: d.title, text: d.summary || d.cat, to: `/council/decisions/${d.id}`, meta: `${d.code} · ${d.date}` })),
   ...council.laws.map((l) => ({ type: 'سند و قانون', title: l.title, text: l.summary || l.ref, to: `/council/laws/${l.id}`, meta: `${l.cat} · ${l.ref}` })),
   ...streets.map((s) => ({ type: 'معبر', title: s.name, text: `${s.type} · ${s.status}`, to: '/street-naming', meta: `تاریخ تصویب: ${s.date}` })),
-  ...bannerLocations.map((l) => ({ type: 'تابلو تبلیغاتی', title: l.name, text: `${l.type} · ${l.size} · ${l.address}`, to: '/banners', meta: `کد ${l.id}` })),
+  ...bannerLocations.map((l) => ({ type: 'تابلو تبلیغاتی', title: l.name, text: `${l.type} · ${l.size} · ${l.address}`, to: citizenLoginUrl('/citizen/banners'), meta: `کد ${l.id}` })),
   ...people.map((p) => ({ type: 'مسئولین', title: p.name, text: `${p.role} · ${p.org || ''}`, to: p.to, meta: p.period || 'پروفایل' })),
-  ...vehicles.map((v) => ({ type: 'عوارض خودرو', title: `عوارض خودرو ${v.plate}`, text: `${v.owner} · ${v.type} · مدل ${v.model}`, to: '/car-tax', meta: `${v.bills.length.toLocaleString('fa-IR')} قبض نمایشی` })),
-  ...properties.map((p) => ({ type: 'عوارض ملک', title: `قبض ملک ${p.renewalCode}`, text: `${p.address} · ${p.usage}`, to: '/property-tax', meta: `مساحت ${p.area} مترمربع` })),
-  ...permitRequests.map((r) => ({ type: 'شهرسازی', title: `${r.type} ${r.code}`, text: `${r.applicant} · ${r.address}`, to: '/urban-permits', meta: `${r.status} · ${r.date}` })),
-  ...zoningParcels.map((z) => ({ type: 'استعلام ملک', title: z.name, text: `${z.address} · ${z.usage}`, to: '/urban-permits', meta: z.permit })),
+  ...vehicles.map((v) => ({ type: 'عوارض خودرو', title: `عوارض خودرو ${v.plate}`, text: `${v.owner} · ${v.type} · مدل ${v.model}`, to: citizenLoginUrl('/citizen/bills/car'), meta: `${v.bills.length.toLocaleString('fa-IR')} قبض نمایشی` })),
+  ...properties.map((p) => ({ type: 'عوارض ملک', title: `قبض ملک ${p.renewalCode}`, text: `${p.address} · ${p.usage}`, to: citizenLoginUrl('/citizen/bills/property'), meta: `مساحت ${p.area} مترمربع` })),
+  ...permitRequests.map((r) => ({ type: 'شهرسازی', title: `${r.type} ${r.code}`, text: `${r.applicant} · ${r.address}`, to: citizenLoginUrl('/citizen/permits'), meta: `${r.status} · ${r.date}` })),
+  ...zoningParcels.map((z) => ({ type: 'استعلام ملک', title: z.name, text: `${z.address} · ${z.usage}`, to: citizenLoginUrl('/citizen/permits'), meta: z.permit })),
   ...marketStalls.map((s) => ({ type: 'روز و شب بازار', title: s.name, text: `${s.category} · ${s.location} · ${s.products.join('، ')}`, to: `/day-night-market/${s.id}`, meta: `${s.hours} · ${s.status}` })),
   ...services.map((s) => ({ type: 'خدمات شهرداری', title: s.label, text: 'خدمت و واحد شهرداری مهریز', to: s.to, meta: 'خدمات شهرداری' })),
   ...eServices.map((s) => ({ type: 'خدمات الکترونیک', title: s.label, text: 'سامانه آنلاین شهرداری مهریز', to: s.to, meta: 'خدمات الکترونیک' })),

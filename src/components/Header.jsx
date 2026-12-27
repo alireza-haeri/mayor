@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import Icon from './Icons.jsx'
 import { site } from '../data/demoData.js'
+import { citizenLoginUrl, getCitizenSession } from '../pages/citizen/citizenSession.js'
 
 const navItems = [
   { to: '/', label: 'خانه', exact: true },
@@ -15,14 +16,7 @@ const navItems = [
 // منوی موبایل همه صفحات (دسکتاپ برای یک‌خط ماندن منو، سامانه‌های فاز ۲ در دکمه ۱۳۷ و منوی موبایل)
 const mobileNavItems = [
   ...navItems,
-  { to: '/citizen137', label: 'سامانه ۱۳۷' },
-  { to: '/street-naming', label: 'نام‌گذاری معابر' },
-  { to: '/banners', label: 'بنر و تبلیغات محیطی' },
   { to: '/city-map', label: 'نقشه جامع شهر' },
-  { to: '/citizen-portal', label: 'درگاه شهروندی' },
-  { to: '/car-tax', label: 'عوارض خودرو' },
-  { to: '/property-tax', label: 'عوارض ملک' },
-  { to: '/urban-permits', label: 'شهرسازی و پروانه' },
   { to: '/day-night-market', label: 'روز و شب بازار' },
   { to: '/search', label: 'جست‌وجوی سایت' },
 ]
@@ -91,8 +85,8 @@ export default function Header() {
           </nav>
 
           <div className="header-actions">
-            <Link to="/citizen137" className="btn btn-primary btn-sm">
-              سامانه ۱۳۷
+            <Link to={getCitizenSession() ? '/citizen' : citizenLoginUrl('/citizen')} className="btn btn-primary btn-sm">
+              <Icon name="user" size={18} /> {getCitizenSession() ? 'پنل شهروندی' : 'ورود شهروندان'}
             </Link>
             <button className="menu-toggle" aria-label="باز کردن منو" aria-expanded={open} onClick={() => setOpen(true)}>
               <Icon name="menu" />
@@ -118,6 +112,9 @@ export default function Header() {
           ))}
         </nav>
         <div className="mobile-menu-foot">
+          <Link to={getCitizenSession() ? '/citizen' : citizenLoginUrl('/citizen')} className="btn btn-primary mobile-login-btn">
+            <Icon name="user" /> {getCitizenSession() ? 'ورود به پنل شهروندی' : 'ورود شهروندان'}
+          </Link>
           <p><Icon name="phone" /> {site.phone}</p>
           <p><Icon name="pin" /> {site.address}</p>
         </div>

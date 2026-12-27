@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import Icon from '../components/Icons.jsx'
 import { PageHero, FactList, StatusBadge } from '../components/ui.jsx'
 import { requests137 } from '../data/demoData.js'
+import { getLocalCitizenRequests } from './citizen/citizenSession.js'
 import NotFound from './NotFound.jsx'
 
 const steps = ['ثبت درخواست', 'بررسی در واحد مربوطه', 'اقدام و اجرا', 'پاسخ نهایی به شهروند']
@@ -13,34 +14,47 @@ function stepIndex(status) {
   return 2
 }
 
-export default function Request137Detail() {
+export default function Request137Detail({ embedded = false } = {}) {
   const { code } = useParams()
   const decodedCode = decodeURIComponent(code || '')
-  const item = requests137.find((r) => r.code === decodedCode)
+  const allRequests = [...getLocalCitizenRequests(), ...requests137.filter((r) => !getLocalCitizenRequests().some((local) => local.code === r.code))]
+  const item = allRequests.find((r) => r.code === decodedCode)
+  const basePath = embedded ? '/citizen/requests' : '/citizen137'
 
   useEffect(() => {
     if (item) document.title = `درخواست ${item.code} | شهرداری مهریز`
     return () => { document.title = 'شهرداری مهریز | پورتال رسمی' }
   }, [item])
 
-  if (!item) return <NotFound />
+  if (!item) return embedded ? (
+    <div className="citizen-page">
+      <section className="citizen-empty">
+        <span><Icon name="ticket" size={30} /></span>
+        <h2>درخواست یافت نشد</h2>
+        <p>کد رهگیری واردشده در داده نمایشی پنل پیدا نشد.</p>
+        <Link to="/citizen/requests" className="btn btn-primary btn-sm">بازگشت به درخواست‌های من</Link>
+      </section>
+    </div>
+  ) : <NotFound />
 
   const currentStep = stepIndex(item.status)
-  const related = requests137.filter((r) => r.code !== item.code).slice(0, 3)
+  const related = allRequests.filter((r) => r.code !== item.code).slice(0, 3)
 
   return (
     <>
-      <PageHero
-        title="جزئیات درخواست ۱۳۷"
-        text="مشاهده وضعیت، مسیر رسیدگی و مشخصات درخواست شهروندی"
-        crumb={[
-          { label: 'خانه', to: '/' },
-          { label: 'سامانه ۱۳۷', to: '/citizen137' },
-          { label: item.code },
-        ]}
-      />
+      {!embedded && (
+        <PageHero
+          title="جزئیات درخواست ۱۳۷"
+          text="مشاهده وضعیت، مسیر رسیدگی و مشخصات درخواست شهروندی"
+          crumb={[
+            { label: 'خانه', to: '/' },
+            { label: 'سامانه ۱۳۷', to: '/citizen137' },
+            { label: item.code },
+          ]}
+        />
+      )}
 
-      <section className="section">
+      <section className={"section" + (embedded ? " citizen-embedded-section" : "")}>
         <div className="container">
           <div className="detail-layout">
             <article className="article-card">
@@ -68,10 +82,10 @@ export default function Request137Detail() {
                 </div>
 
                 <div className="article-actions">
-                  <Link to="/citizen137" className="btn btn-ghost btn-sm">
+                  <Link to={basePath} className="btn btn-ghost btn-sm">
                     <Icon name="arrowRight" /> بازگشت به سامانه ۱۳۷
                   </Link>
-                  <Link to="/citizen137" className="btn btn-primary btn-sm">
+                  <Link to={basePath} className="btn btn-primary btn-sm">
                     پیگیری با کد رهگیری <Icon name="arrowLeft" />
                   </Link>
                 </div>
@@ -97,7 +111,7 @@ export default function Request137Detail() {
                 <h2>درخواست‌های اخیر</h2>
                 <div className="related-text-list">
                   {related.map((r) => (
-                    <Link key={r.code} to={`/citizen137/${encodeURIComponent(r.code)}`} className="related-text-item">
+                    <Link key={r.code} to={`${basePath}/${encodeURIComponent(r.code)}`} className="related-text-item">
                       <strong>{r.subject}</strong>
                       <span>{r.code} · {r.date}</span>
                       <StatusBadge status={r.status} />

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Icon from '../components/Icons.jsx'
 import CityMap from '../components/CityMap.jsx'
 import { PageHero, Tabs, Stepper, FactList, StatusBadge, Callout, faNum } from '../components/ui.jsx'
+import { citizenLoginUrl } from './citizen/citizenSession.js'
 import { permitRequests as initialRequests, zoningParcels } from '../data/demoData.js'
 
 const requestTypes = ['پروانه ساختمانی', 'پایان‌کار', 'استعلام کاربری', 'تمدید پروانه']
@@ -14,7 +15,7 @@ function stageForStatus(status) {
   return 2
 }
 
-export default function UrbanPermits() {
+export default function UrbanPermits({ embedded = false } = {}) {
   const [tab, setTab] = useState('register')
   const [requests, setRequests] = useState(initialRequests)
   const [submittedCode, setSubmittedCode] = useState(null)
@@ -71,13 +72,15 @@ export default function UrbanPermits() {
 
   return (
     <>
-      <PageHero
-        title="شهرسازی، پروانه و استعلام ملک"
-        text="درخواست پروانه یا پایان‌کار ثبت کنید، وضعیت پرونده را پیگیری نمایید و کاربری و امکان صدور پروانه قطعات نمونه شهر را روی نقشه ببینید."
-        crumb={[{ label: 'خانه', to: '/' }, { label: 'خدمات الکترونیک', to: '/citizen-portal' }, { label: 'شهرسازی و پروانه' }]}
-      />
+      {!embedded && (
+        <PageHero
+          title="شهرسازی، پروانه و استعلام ملک"
+          text="درخواست پروانه یا پایان‌کار ثبت کنید، وضعیت پرونده را پیگیری نمایید و کاربری و امکان صدور پروانه قطعات نمونه شهر را روی نقشه ببینید."
+          crumb={[{ label: 'خانه', to: '/' }, { label: 'خدمات الکترونیک', to: '/citizen-login' }, { label: 'شهرسازی و پروانه' }]}
+        />
+      )}
 
-      <section className="section">
+      <section className={"section" + (embedded ? " citizen-embedded-section" : "")}>
         <div className="container">
           <Stepper steps={[
             { title: 'ثبت درخواست', text: 'انتخاب نوع درخواست و ملک' },
@@ -313,7 +316,7 @@ export default function UrbanPermits() {
                     فهرست مدارک و تعرفه‌ها در این صفحه صرفاً برای نمایش قالب است و نسخه نهایی باید با ضوابط جاری شهرداری تنظیم شود.
                   </Callout>
                 </div>
-                <Link to="/property-tax" className="btn btn-ghost btn-sm mt-3">مشاهده عوارض ملک <Icon name="arrowLeft" /></Link>
+                <Link to={embedded ? "/citizen/bills/property" : citizenLoginUrl("/citizen/bills/property")} className="btn btn-ghost btn-sm mt-3">مشاهده عوارض ملک <Icon name="arrowLeft" /></Link>
               </div>
             </div>
           )}
