@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { publicAsset } from '../utils/assets.js'
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import Icon from './Icons.jsx'
 import { site } from '../data/demoData.js'
@@ -64,7 +65,7 @@ export default function Header() {
       <header className="header">
         <div className="container">
           <Link to="/" className="brand" aria-label="صفحه اصلی شهرداری مهریز">
-            <img src="/logo.svg" alt="" />
+            <img src={publicAsset('logo.svg')} alt="" />
             <span className="brand-text">
               <strong>{site.name}</strong>
               <small>پورتال خدمات شهری</small>

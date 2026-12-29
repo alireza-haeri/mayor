@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { publicAsset } from '../../utils/assets.js'
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import Icon from '../../components/Icons.jsx'
 import { faNum } from '../../components/ui.jsx'
@@ -152,7 +153,7 @@ export default function CitizenLogin() {
     <div className="citizen-login-page">
       <div className="citizen-login-visual">
         <Link to="/" className="citizen-login-brand" aria-label="بازگشت به سایت اصلی شهرداری">
-          <img src="/logo.svg" alt="" />
+          <img src={publicAsset('logo.svg')} alt="" />
           <span>
             <strong>{site.name}</strong>
             <small>درگاه خدمات غیرحضوری شهروندان</small>

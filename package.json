@@ -7,6 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:pages-root": "node scripts/deploy-github-pages-root.mjs",
+    "restore:index": "node scripts/deploy-github-pages-root.mjs --restore-source",
     "preview": "vite preview"
   },
   "dependencies": {
