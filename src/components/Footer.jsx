@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { publicAsset } from '../utils/assets.js'
 import Icon from './Icons.jsx'
 import { site } from '../data/demoData.js'
 import { faNum } from './ui.jsx'
@@ -13,7 +14,7 @@ export default function Footer() {
           <div className="footer-grid">
             <div className="footer-brand">
               <Link to="/" className="brand" style={{ color: '#fff' }}>
-                <img src="/logo.svg" alt="" />
+                <img src={publicAsset('logo.svg')} alt="" />
                 <span className="brand-text">
                   <strong style={{ color: '#fff' }}>{site.name}</strong>
                   <small style={{ color: '#9fc9c2' }}>{site.province}</small>

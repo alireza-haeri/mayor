@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { publicAsset } from '../../utils/assets.js'
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import Icon from '../../components/Icons.jsx'
 import { faNum } from '../../components/ui.jsx'
@@ -86,7 +87,7 @@ export default function CitizenLayout() {
   const sidebarContent = (
     <>
       <Link to="/" className="citizen-sidebar-brand" aria-label="بازگشت به سایت اصلی شهرداری">
-        <img src="/logo.svg" alt="" />
+        <img src={publicAsset('logo.svg')} alt="" />
         <span>
           <strong>{site.name}</strong>
           <small>پنل شهروندان</small>
